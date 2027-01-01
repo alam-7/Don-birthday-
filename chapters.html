@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d19">
+  <title>Our Chapters | Don</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+
+  <style>
+    .chapters-page {
+      min-height: 100vh;
+      padding: 125px 7% 70px;
+      background:
+        radial-gradient(circle at 50% 10%, #292039 0%, transparent 45%),
+        #080d19;
+    }
+
+    .chapters-heading {
+      text-align: center;
+      margin-bottom: 55px;
+    }
+
+    .chapters-heading h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(42px, 7vw, 76px);
+      color: #f5ead4;
+      margin: 15px 0;
+    }
+
+    .chapters-heading h1 span {
+      color: #d8b66d;
+    }
+
+    .chapters-heading p {
+      color: #aaa5a0;
+      letter-spacing: 1px;
+    }
+
+    .chapter-grid {
+      max-width: 1050px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+    }
+
+    .chapter-card {
+      display: block;
+      padding: 30px 25px;
+      min-height: 190px;
+      text-decoration: none;
+      color: #f5ead4;
+      background: linear-gradient(145deg, #171d2b, #101522);
+      border: 1px solid rgba(216, 182, 109, .25);
+      border-radius: 15px;
+      transition: .35s ease;
+    }
+
+    .chapter-card:hover {
+      transform: translateY(-7px);
+      border-color: #d8b66d;
+      box-shadow: 0 12px 35px rgba(216, 182, 109, .12);
+    }
+
+    .chapter-number {
+      color: #d8b66d;
+      font-size: 12px;
+      letter-spacing: 3px;
+    }
+
+    .chapter-card h2 {
+      font-family: Georgia, serif;
+      font-size: 27px;
+      margin: 20px 0 10px;
+    }
+
+    .chapter-card p {
+      color: #aaa5a0;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .chapter-arrow {
+      display: block;
+      margin-top: 18px;
+      color: #d8b66d;
+      font-size: 13px;
+      letter-spacing: 2px;
+    }
+
+    .chapters-footer {
+      text-align: center;
+      color: #d8b66d;
+      letter-spacing: 3px;
+      font-size: 11px;
+      margin-top: 60px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">DON<span>.</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="chapters.html" class="active">Chapters</a>
+      <a href="gallery.html">Gallery</a>
+    </div>
+  </nav>
+
+  <main class="chapters-page">
+
+    <header class="chapters-heading reveal">
+      <p class="eyebrow">A STORY WRITTEN WITH LOVE AND RESPECT</p>
+      <h1>The Story of <span>Don</span></h1>
+      <p>Every chapter holds a reason to celebrate you.</p>
+    </header>
+
+    <section class="chapter-grid">
+
+      <a href="message.html" class="chapter-card reveal">
+        <span class="chapter-number">CHAPTER 01</span>
+        <h2>A Letter for You</h2>
+        <p>Words from my heart that I may not say every day.</p>
+        <span class="chapter-arrow">READ LETTER →</span>
+      </a>
+
+      <a href="journey.html" class="chapter-card reveal">
+        <span class="chapter-number">CHAPTER 02</span>
+        <h2>Your Journey</h2>
+        <p>Your struggles, sacrifices, and the story I will never forget.</p>
+        <span class="chapter-arrow">EXPLORE →</span>
+      </a>
+
+      <a href="reasons.html" class="chapter-card reveal">
+        <span class="chapter-number">CHAPTER 03</span>
+        <h2>My Hero</h2>
+        <p>Why your strength and hard work inspire me.</p>
+        <span class="chapter-arrow">DISCOVER →</span>
+      </a>
+
+      <a href="future.html" class="chapter-card reveal">
+        <span class="chapter-number">CHAPTER 04</span>
+        <h2>Our Future</h2>
+        <p>My dreams, my promises, and the happiness I wish for you.</p>
+        <span class="chapter-arrow">LOOK AHEAD →</span>
+      </a>
+
+      <a href="gallery.html" class="chapter-card reveal">
+        <span class="chapter-number">CHAPTER 05</span>
+        <h2>Our Gallery</h2>
+        <p>A collection of your photographs and special moments.</p>
+        <span class="chapter-arrow">VIEW PHOTOS →</span>
+      </a>
+
+      <a href="surprise.html" class="chapter-card reveal">
+        <span class="chapter-number">FINAL CHAPTER</span>
+        <h2>One Last Surprise</h2>
+        <p>A birthday message dedicated to the legend himself.</p>
+        <span class="chapter-arrow">OPEN SURPRISE →</span>
+      </a>
+
+    </section>
+
+    <footer class="chapters-footer">
+      MADE WITH LOVE • FOR DON
+    </footer>
+
+  </main>
+
+</body>
+</html>
