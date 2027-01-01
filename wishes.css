@@ -1,0 +1,189 @@
+/* BIRTHDAY WISHES PAGE */
+
+.wishes-page {
+    min-height: 85vh;
+    padding: 65px 9% 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.wishes-heading {
+    max-width: 650px;
+    animation: reveal 1s ease both;
+}
+
+.wishes-heading h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(55px, 8vw, 85px);
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+.wishes-heading h1 span {
+    color: var(--gold-light);
+    font-style: italic;
+}
+
+.wishes-heading > p:last-child {
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* WISHES GRID */
+
+.wishes-grid {
+    width: 100%;
+    max-width: 1100px;
+    margin-top: 65px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+/* INDIVIDUAL CARD */
+
+.wish-card {
+    min-height: 265px;
+    padding: 35px 25px;
+    position: relative;
+    overflow: hidden;
+    text-align: left;
+
+    background:
+        linear-gradient(145deg, #172238, #101827);
+
+    border: 1px solid #d9b97835;
+
+    transition:
+        transform 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+
+    animation: reveal 1s ease both;
+}
+
+.wish-card::before {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    top: -80px;
+    right: -70px;
+
+    background: #d9b97812;
+    border-radius: 50%;
+    filter: blur(15px);
+
+    transition: 0.5s;
+}
+
+.wish-card:hover {
+    transform: translateY(-10px);
+    border-color: #d9b978a0;
+
+    box-shadow:
+        0 20px 45px #00000045,
+        0 0 25px #d9b97810;
+}
+
+.wish-card:hover::before {
+    transform: scale(1.8);
+}
+
+.wish-number {
+    position: absolute;
+    top: 22px;
+    right: 24px;
+    color: #d9b97870;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.wish-icon {
+    color: var(--gold-light);
+    font-size: 32px;
+    margin-bottom: 22px;
+    text-shadow: 0 0 20px #d9b97850;
+}
+
+.wish-card h2 {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--gold-light);
+    font-size: 29px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.wish-card p {
+    color: #aeb3c0;
+    font-size: 12px;
+    line-height: 1.9;
+    max-width: 260px;
+}
+
+/* CLOSING SECTION */
+
+.wishes-ending {
+    margin-top: 90px;
+    padding: 35px 15px;
+}
+
+.wishes-ending p {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 5px;
+    margin-bottom: 18px;
+}
+
+.wishes-ending h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 5vw, 50px);
+    font-weight: 500;
+    color: var(--white);
+}
+
+/* BUTTON */
+
+.wishes-page .main-btn {
+    margin-top: 15px;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .wishes-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 550px) {
+    .wishes-page {
+        padding: 45px 7% 75px;
+    }
+
+    .wishes-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+        margin-top: 45px;
+    }
+
+    .wish-card {
+        min-height: 225px;
+        padding: 30px 25px;
+    }
+
+    .wishes-ending {
+        margin-top: 55px;
+    }
+
+    .wishes-ending p {
+        letter-spacing: 3px;
+        font-size: 9px;
+    }
+}
