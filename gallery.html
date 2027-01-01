@@ -1,85 +1,214 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#080d19">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d19">
 
-    <title>Don | Memories Gallery</title>
+  <title>Memories of Don | Birthday Gallery</title>
 
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="gallery.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #080d19;
+      color: #f5ead4;
+    }
+
+    .gallery-page {
+      min-height: 100vh;
+      padding: 125px 6% 70px;
+      background:
+        radial-gradient(circle at 50% 5%, #30243a, transparent 45%),
+        #080d19;
+    }
+
+    .gallery-heading {
+      text-align: center;
+      margin-bottom: 55px;
+    }
+
+    .gallery-heading h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(45px, 8vw, 76px);
+      margin: 18px 0;
+    }
+
+    .gallery-heading h1 span {
+      color: #d8b66d;
+    }
+
+    .gallery-heading p {
+      color: #aaa5a0;
+      line-height: 1.8;
+    }
+
+    .gallery-grid {
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .photo-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(216,182,109,.35);
+      border-radius: 13px;
+      background: #151b28;
+      aspect-ratio: 4 / 5;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .6s ease;
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .photo-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: 25px 15px 17px;
+      background: linear-gradient(transparent, rgba(0,0,0,.85));
+      color: #f5ead4;
+      font-family: Georgia, serif;
+      font-size: 19px;
+    }
+
+    .gallery-note {
+      max-width: 650px;
+      margin: 55px auto 0;
+      text-align: center;
+      color: #c0b8ae;
+      font-family: Georgia, serif;
+      font-size: 20px;
+      line-height: 1.9;
+    }
+
+    .gallery-note span {
+      color: #d8b66d;
+    }
+
+    .gallery-footer {
+      margin-top: 55px;
+      text-align: center;
+      color: #d8b66d;
+      letter-spacing: 3px;
+      font-size: 11px;
+    }
+
+    @media (max-width: 700px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .photo-caption {
+        font-size: 15px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-    <nav class="navbar">
-        <a href="index.html" class="logo">DON<span>.</span></a>
+  <nav class="navbar">
+    <a href="index.html" class="logo">DON<span>.</span></a>
 
-        <div class="nav-links">
-            <a href="index.html">Home</a>
-            <a href="gallery.html">Gallery</a>
-            <a href="message.html">Message</a>
-        </div>
-    </nav>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="chapters.html">Chapters</a>
+      <a href="gallery.html" class="active">Gallery</a>
+    </div>
+  </nav>
 
-    <header class="gallery-header">
-        <p class="eyebrow">A COLLECTION OF SPECIAL MOMENTS</p>
+  <main class="gallery-page">
 
-        <h1>Moments of <span>Don</span></h1>
+    <header class="gallery-heading reveal">
+      <p class="eyebrow">A COLLECTION DEDICATED TO YOU</p>
 
-        <p>
-            Every photograph holds a story.
-            Every moment deserves to be remembered.
-        </p>
+      <h1>Moments of <span>Don</span></h1>
 
-        <div class="gold-line"></div>
+      <p>
+        Six photographs. Countless memories.
+        One person who means so much.
+      </p>
     </header>
 
-    <main class="gallery-container">
+    <section class="gallery-grid">
 
-        <div class="gallery-grid">
+      <a class="photo-card" href="IMG_20270101_123256.jpg" target="_blank">
+        <img src="IMG_20270101_123256.jpg"
+             alt="Father photograph one">
+        <div class="photo-caption">A Special Moment</div>
+      </a>
 
-            <figure class="gallery-item">
-                <img src="images/don-1.jpg" alt="Don photograph 1">
-                <figcaption>A Moment to Remember</figcaption>
-            </figure>
+      <a class="photo-card" href="IMG_20270101_123435.jpg" target="_blank">
+        <img src="IMG_20270101_123435.jpg"
+             alt="Father photograph two">
+        <div class="photo-caption">Unforgettable</div>
+      </a>
 
-            <figure class="gallery-item">
-                <img src="images/don-2.jpg" alt="Don photograph 2">
-                <figcaption>Simply Special</figcaption>
-            </figure>
+      <a class="photo-card" href="IMG_20270101_123729.jpg" target="_blank">
+        <img src="IMG_20270101_123729.jpg"
+             alt="Father photograph three">
+        <div class="photo-caption">A Beautiful Memory</div>
+      </a>
 
-            <figure class="gallery-item">
-                <img src="images/don-3.jpg" alt="Don photograph 3">
-                <figcaption>Unforgettable</figcaption>
-            </figure>
+      <a class="photo-card" href="IMG_20270101_123630.jpg" target="_blank">
+        <img src="IMG_20270101_123630.jpg"
+             alt="Father photograph four">
+        <div class="photo-caption">Always Special</div>
+      </a>
 
-            <figure class="gallery-item">
-                <img src="images/don-4.jpg" alt="Don photograph 4">
-                <figcaption>One of a Kind</figcaption>
-            </figure>
+      <a class="photo-card" href="IMG_20270101-WA0019.jpg" target="_blank">
+        <img src="IMG_20270101-WA0019.jpg"
+             alt="Father photograph five">
+        <div class="photo-caption">My Inspiration</div>
+      </a>
 
-            <figure class="gallery-item">
-                <img src="images/don-5.jpg" alt="Don photograph 5">
-                <figcaption>Golden Memories</figcaption>
-            </figure>
+      <a class="photo-card" href="IMG_20270101-WA0027.jpg" target="_blank">
+        <img src="IMG_20270101-WA0027.jpg"
+             alt="Father photograph six">
+        <div class="photo-caption">Forever Respect</div>
+      </a>
 
-            <figure class="gallery-item">
-                <img src="images/don-6.jpg" alt="Don photograph 6">
-                <figcaption>Always Celebrated</figcaption>
-            </figure>
+    </section>
 
-        </div>
-
-    </main>
+    <div class="gallery-note reveal">
+      "No photograph can capture everything you have done
+      for me, Papa. But every picture reminds me of how
+      lucky I am to have you in my life."
+      <br>
+      <span>— Your Son ❤️</span>
+    </div>
 
     <footer class="gallery-footer">
-        <p>MADE WITH LOVE FOR DON</p>
-        <a href="index.html">← Back to Home</a>
+      EVERY PICTURE TELLS A STORY • DON
     </footer>
 
-    <script src="script.js"></script>
+  </main>
 
 </body>
 </html>
