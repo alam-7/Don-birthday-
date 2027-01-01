@@ -1,51 +1,192 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#080d19">
-    <title>Happy Birthday Don</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d19">
+  <title>Happy Birthday Don | A Tribute From Your Son</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #080d19;
+      color: #f5ead4;
+    }
+
+    .home-hero {
+      min-height: 100vh;
+      padding: 125px 7% 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 35%, #30243a 0%, transparent 48%),
+        #080d19;
+    }
+
+    .hero-content {
+      width: 100%;
+      max-width: 850px;
+    }
+
+    .hero-eyebrow {
+      color: #d8b66d;
+      letter-spacing: 5px;
+      font-size: 11px;
+      margin-bottom: 25px;
+    }
+
+    .hero-title {
+      font-family: Georgia, serif;
+      font-size: clamp(55px, 10vw, 105px);
+      line-height: 1.05;
+      margin: 0;
+      color: #f5ead4;
+    }
+
+    .hero-title span { color: #d8b66d; }
+
+    .hero-subtitle {
+      color: #c0b8ae;
+      font-family: Georgia, serif;
+      font-size: clamp(18px, 3vw, 25px);
+      margin: 22px 0;
+    }
+
+    .hero-photo {
+      width: min(280px, 75vw);
+      height: 330px;
+      object-fit: cover;
+      object-position: center;
+      border: 2px solid #c9a45c;
+      border-radius: 140px 140px 18px 18px;
+      padding: 7px;
+      margin: 28px auto;
+      display: block;
+      background: #151b28;
+      box-shadow: 0 0 45px rgba(216,182,109,.15);
+    }
+
+    .hero-description {
+      max-width: 590px;
+      margin: 20px auto 30px;
+      color: #aaa5a0;
+      line-height: 1.9;
+      font-size: 15px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .hero-button {
+      display: inline-block;
+      padding: 15px 27px;
+      border: 1px solid #c9a45c;
+      border-radius: 30px;
+      color: #e8c77e;
+      text-decoration: none;
+      letter-spacing: 2px;
+      font-size: 11px;
+      transition: .3s;
+    }
+
+    .hero-button.primary {
+      background: #c9a45c;
+      color: #080d19;
+    }
+
+    .hero-button:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 25px rgba(216,182,109,.2);
+    }
+
+    .home-footer {
+      text-align: center;
+      padding: 25px;
+      color: #8d867d;
+      font-size: 10px;
+      letter-spacing: 3px;
+    }
+
+    @media (max-width: 600px) {
+      .home-hero { padding-top: 115px; }
+      .hero-photo { height: 290px; }
+    }
+  </style>
 </head>
+
 <body>
 
-    <nav class="navbar">
-        <a href="index.html" class="logo">DON<span>.</span></a>
-        <div class="nav-links">
-            <a href="index.html">Home</a>
-            <a href="gallery.html">Gallery</a>
-            <a href="message.html">Message</a>
+  <nav class="navbar">
+    <a href="index.html" class="logo">DON<span>.</span></a>
+
+    <div class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="chapters.html">Chapters</a>
+      <a href="gallery.html">Gallery</a>
+    </div>
+  </nav>
+
+  <main>
+
+    <section class="home-hero">
+      <div class="hero-content reveal">
+
+        <p class="hero-eyebrow">
+          A SPECIAL DAY • A SPECIAL PERSON
+        </p>
+
+        <h1 class="hero-title">
+          Happy Birthday<br>
+          <span>DON.</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          To the man whose strength inspires my journey.
+        </p>
+
+        <img
+          src="images/don-main.jpg"
+          alt="A special photograph of my father"
+          class="hero-photo"
+        >
+
+        <p class="hero-description">
+          Papa, this little website holds something bigger than
+          birthday wishes. It holds my respect, my gratitude,
+          and a reminder that I will never forget your struggles
+          and everything you have done for me.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="chapters.html" class="hero-button primary">
+            EXPLORE YOUR STORY
+          </a>
+
+          <a href="surprise.html" class="hero-button">
+            A SPECIAL SURPRISE
+          </a>
         </div>
-    </nav>
 
-    <main class="hero">
-        <div class="hero-content">
-            <p class="eyebrow">A SPECIAL DAY • A SPECIAL PERSON</p>
+      </div>
+    </section>
 
-            <h1>Happy Birthday<br>
-                <span>Don</span>
-            </h1>
+  </main>
 
-            <p class="subtitle">
-                Today is all about celebrating you.
-                A day filled with happiness, love and unforgettable moments.
-            </p>
+  <footer class="home-footer">
+    CREATED WITH LOVE AND RESPECT • FOR DON
+  </footer>
 
-            <a href="gallery.html" class="main-btn">
-                Explore Your Celebration →
-            </a>
-        </div>
-
-        <div class="hero-image">
-            <img src="images/don-main.jpg" alt="Don's Birthday Photo">
-            <div class="image-caption">A DAY TO REMEMBER</div>
-        </div>
-
-        <div class="bottom-note">
-            MADE WITH LOVE • HAPPY BIRTHDAY DON
-        </div>
-    </main>
-
-    <script src="script.js"></script>
 </body>
 </html>
