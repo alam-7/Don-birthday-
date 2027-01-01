@@ -4,13 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080d19">
+
   <title>Happy Birthday Don | A Tribute From Your Son</title>
 
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -19,26 +22,47 @@
     }
 
     .home-hero {
+      position: relative;
       min-height: 100vh;
-      padding: 125px 7% 70px;
+      min-height: 100svh;
       display: flex;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      background:
-        radial-gradient(circle at 50% 35%, #30243a 0%, transparent 48%),
-        #080d19;
+      padding: 120px 7% 65px;
+      overflow: hidden;
+
+      background-image:
+        linear-gradient(
+          90deg,
+          rgba(5, 8, 16, .88) 0%,
+          rgba(5, 8, 16, .66) 48%,
+          rgba(5, 8, 16, .38) 100%
+        ),
+        linear-gradient(
+          0deg,
+          rgba(5, 8, 16, .75),
+          transparent 55%
+        ),
+        url("IMG-20270101-WA0019.jpg");
+
+      background-size: cover;
+      background-position: center 35%;
+      background-repeat: no-repeat;
     }
 
     .hero-content {
+      position: relative;
+      z-index: 2;
       width: 100%;
-      max-width: 850px;
+      max-width: 900px;
+      text-align: left;
+      animation: heroReveal 1.2s ease both;
     }
 
     .hero-eyebrow {
-      color: #d8b66d;
-      letter-spacing: 5px;
+      color: #e4c47c;
       font-size: 11px;
+      letter-spacing: 5px;
       margin-bottom: 25px;
     }
 
@@ -47,36 +71,24 @@
       font-size: clamp(55px, 10vw, 105px);
       line-height: 1.05;
       margin: 0;
-      color: #f5ead4;
+      color: #fff7e8;
+      text-shadow: 0 4px 25px rgba(0,0,0,.4);
     }
 
-    .hero-title span { color: #d8b66d; }
+    .hero-title span {
+      color: #e0bd72;
+    }
 
     .hero-subtitle {
-      color: #c0b8ae;
+      color: #e1d8ca;
       font-family: Georgia, serif;
       font-size: clamp(18px, 3vw, 25px);
-      margin: 22px 0;
-    }
-
-    .hero-photo {
-      width: min(280px, 75vw);
-      height: 330px;
-      object-fit: cover;
-      object-position: center;
-      border: 2px solid #c9a45c;
-      border-radius: 140px 140px 18px 18px;
-      padding: 7px;
-      margin: 28px auto;
-      display: block;
-      background: #151b28;
-      box-shadow: 0 0 45px rgba(216,182,109,.15);
+      margin: 25px 0;
     }
 
     .hero-description {
       max-width: 590px;
-      margin: 20px auto 30px;
-      color: #aaa5a0;
+      color: #d4cec5;
       line-height: 1.9;
       font-size: 15px;
     }
@@ -84,44 +96,97 @@
     .hero-buttons {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
       gap: 15px;
-      margin-top: 30px;
+      margin-top: 35px;
     }
 
     .hero-button {
       display: inline-block;
-      padding: 15px 27px;
-      border: 1px solid #c9a45c;
+      padding: 16px 27px;
+      border: 1px solid #d8b66d;
       border-radius: 30px;
-      color: #e8c77e;
+      color: #f1d58e;
       text-decoration: none;
       letter-spacing: 2px;
       font-size: 11px;
-      transition: .3s;
+      transition: .3s ease;
     }
 
     .hero-button.primary {
-      background: #c9a45c;
+      background: #d8b66d;
       color: #080d19;
     }
 
     .hero-button:hover {
       transform: translateY(-4px);
-      box-shadow: 0 8px 25px rgba(216,182,109,.2);
+      box-shadow: 0 8px 30px rgba(216,182,109,.25);
+    }
+
+    .hero-bottom {
+      position: absolute;
+      bottom: 25px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      color: rgba(255,255,255,.65);
+      font-size: 10px;
+      letter-spacing: 4px;
     }
 
     .home-footer {
-      text-align: center;
       padding: 25px;
-      color: #8d867d;
+      text-align: center;
+      color: #a49a8b;
       font-size: 10px;
       letter-spacing: 3px;
+      background: #080d19;
+    }
+
+    @keyframes heroReveal {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     @media (max-width: 600px) {
-      .home-hero { padding-top: 115px; }
-      .hero-photo { height: 290px; }
+      .home-hero {
+        padding: 120px 7% 85px;
+        background-position: 57% center;
+        background-image:
+          linear-gradient(
+            90deg,
+            rgba(5, 8, 16, .82),
+            rgba(5, 8, 16, .53)
+          ),
+          linear-gradient(
+            0deg,
+            rgba(5, 8, 16, .78),
+            transparent
+          ),
+          url("IMG-20270101-WA0019.jpg");
+      }
+
+      .hero-content {
+        text-align: center;
+      }
+
+      .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .hero-eyebrow {
+        letter-spacing: 3px;
+      }
     }
   </style>
 </head>
@@ -141,7 +206,8 @@
   <main>
 
     <section class="home-hero">
-      <div class="hero-content reveal">
+
+      <div class="hero-content">
 
         <p class="hero-eyebrow">
           A SPECIAL DAY • A SPECIAL PERSON
@@ -156,20 +222,15 @@
           To the man whose strength inspires my journey.
         </p>
 
-        <img
-          src="images/don-main.jpg"
-          alt="A special photograph of my father"
-          class="hero-photo"
-        >
-
         <p class="hero-description">
-          Papa, this little website holds something bigger than
-          birthday wishes. It holds my respect, my gratitude,
-          and a reminder that I will never forget your struggles
-          and everything you have done for me.
+          Papa, behind every dream I carry, there are your
+          sacrifices, your hard work, and your endless efforts.
+          This little website is dedicated to the man I will
+          always respect, admire, and be grateful for.
         </p>
 
         <div class="hero-buttons">
+
           <a href="chapters.html" class="hero-button primary">
             EXPLORE YOUR STORY
           </a>
@@ -177,15 +238,21 @@
           <a href="surprise.html" class="hero-button">
             A SPECIAL SURPRISE
           </a>
+
         </div>
 
       </div>
+
+      <div class="hero-bottom">
+        MADE WITH LOVE • FOR DON
+      </div>
+
     </section>
 
   </main>
 
   <footer class="home-footer">
-    CREATED WITH LOVE AND RESPECT • FOR DON
+    YOUR STRUGGLES • MY INSPIRATION • OUR STORY
   </footer>
 
 </body>
