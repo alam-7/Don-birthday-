@@ -4,16 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080d19">
-
-  <title>Happy Birthday Don | A Tribute From Your Son</title>
+  <title>Memories of Don | Birthday Gallery</title>
 
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -21,172 +18,106 @@
       color: #f5ead4;
     }
 
-    .home-hero {
-      position: relative;
+    .gallery-page {
       min-height: 100vh;
-      min-height: 100svh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 120px 7% 65px;
-      overflow: hidden;
-
-      background-image:
-        linear-gradient(
-          90deg,
-          rgba(5, 8, 16, .88) 0%,
-          rgba(5, 8, 16, .66) 48%,
-          rgba(5, 8, 16, .38) 100%
-        ),
-        linear-gradient(
-          0deg,
-          rgba(5, 8, 16, .75),
-          transparent 55%
-        ),
-        url("IMG-20270101-WA0019.jpg");
-
-      background-size: cover;
-      background-position: center 35%;
-      background-repeat: no-repeat;
+      padding: 125px 6% 70px;
+      background:
+        radial-gradient(circle at 50% 5%, #30243a, transparent 45%),
+        #080d19;
     }
 
-    .hero-content {
+    .gallery-heading {
+      text-align: center;
+      margin-bottom: 55px;
+    }
+
+    .gallery-heading h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(45px, 8vw, 76px);
+      margin: 18px 0;
+    }
+
+    .gallery-heading h1 span,
+    .gallery-note span {
+      color: #d8b66d;
+    }
+
+    .gallery-heading p {
+      color: #aaa5a0;
+      line-height: 1.8;
+    }
+
+    .gallery-grid {
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .photo-card {
       position: relative;
-      z-index: 2;
+      overflow: hidden;
+      border: 1px solid rgba(216,182,109,.35);
+      border-radius: 13px;
+      background: #151b28;
+      aspect-ratio: 4 / 5;
+      display: block;
+    }
+
+    .photo-card img {
       width: 100%;
-      max-width: 900px;
-      text-align: left;
-      animation: heroReveal 1.2s ease both;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .6s ease;
     }
 
-    .hero-eyebrow {
-      color: #e4c47c;
-      font-size: 11px;
-      letter-spacing: 5px;
-      margin-bottom: 25px;
+    .photo-card:hover img {
+      transform: scale(1.06);
     }
 
-    .hero-title {
-      font-family: Georgia, serif;
-      font-size: clamp(55px, 10vw, 105px);
-      line-height: 1.05;
-      margin: 0;
-      color: #fff7e8;
-      text-shadow: 0 4px 25px rgba(0,0,0,.4);
-    }
-
-    .hero-title span {
-      color: #e0bd72;
-    }
-
-    .hero-subtitle {
-      color: #e1d8ca;
-      font-family: Georgia, serif;
-      font-size: clamp(18px, 3vw, 25px);
-      margin: 25px 0;
-    }
-
-    .hero-description {
-      max-width: 590px;
-      color: #d4cec5;
-      line-height: 1.9;
-      font-size: 15px;
-    }
-
-    .hero-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 15px;
-      margin-top: 35px;
-    }
-
-    .hero-button {
-      display: inline-block;
-      padding: 16px 27px;
-      border: 1px solid #d8b66d;
-      border-radius: 30px;
-      color: #f1d58e;
-      text-decoration: none;
-      letter-spacing: 2px;
-      font-size: 11px;
-      transition: .3s ease;
-    }
-
-    .hero-button.primary {
-      background: #d8b66d;
-      color: #080d19;
-    }
-
-    .hero-button:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 30px rgba(216,182,109,.25);
-    }
-
-    .hero-bottom {
+    .photo-caption {
       position: absolute;
-      bottom: 25px;
+      bottom: 0;
       left: 0;
       width: 100%;
-      text-align: center;
-      color: rgba(255,255,255,.65);
-      font-size: 10px;
-      letter-spacing: 4px;
+      padding: 25px 15px 17px;
+      background: linear-gradient(transparent, rgba(0,0,0,.85));
+      color: #f5ead4;
+      font-family: Georgia, serif;
+      font-size: 19px;
     }
 
-    .home-footer {
-      padding: 25px;
+    .gallery-note {
+      max-width: 650px;
+      margin: 55px auto 0;
       text-align: center;
-      color: #a49a8b;
-      font-size: 10px;
+      color: #c0b8ae;
+      font-family: Georgia, serif;
+      font-size: 20px;
+      line-height: 1.9;
+    }
+
+    .gallery-footer {
+      margin-top: 55px;
+      text-align: center;
+      color: #d8b66d;
       letter-spacing: 3px;
-      background: #080d19;
+      font-size: 11px;
     }
 
-    @keyframes heroReveal {
-      from {
-        opacity: 0;
-        transform: translateY(25px);
+    @media (max-width: 700px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
       }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+
+      .photo-caption { font-size: 15px; }
     }
 
-    @media (max-width: 600px) {
-      .home-hero {
-        padding: 120px 7% 85px;
-        background-position: 57% center;
-        background-image:
-          linear-gradient(
-            90deg,
-            rgba(5, 8, 16, .82),
-            rgba(5, 8, 16, .53)
-          ),
-          linear-gradient(
-            0deg,
-            rgba(5, 8, 16, .78),
-            transparent
-          ),
-          url("IMG-20270101-WA0019.jpg");
-      }
-
-      .hero-content {
-        text-align: center;
-      }
-
-      .hero-description {
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      .hero-buttons {
-        justify-content: center;
-      }
-
-      .hero-eyebrow {
-        letter-spacing: 3px;
-      }
+    @media (max-width: 400px) {
+      .gallery-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -195,65 +126,73 @@
 
   <nav class="navbar">
     <a href="index.html" class="logo">DON<span>.</span></a>
-
     <div class="nav-links">
-      <a href="index.html" class="active">Home</a>
+      <a href="index.html">Home</a>
       <a href="chapters.html">Chapters</a>
-      <a href="gallery.html">Gallery</a>
+      <a href="gallery.html" class="active">Gallery</a>
     </div>
   </nav>
 
-  <main>
+  <main class="gallery-page">
 
-    <section class="home-hero">
+    <header class="gallery-heading reveal">
+      <p class="eyebrow">A COLLECTION DEDICATED TO YOU</p>
+      <h1>Moments of <span>Don</span></h1>
+      <p>Seven photographs. Countless memories. One special person.</p>
+    </header>
 
-      <div class="hero-content">
+    <section class="gallery-grid">
 
-        <p class="hero-eyebrow">
-          A SPECIAL DAY • A SPECIAL PERSON
-        </p>
+      <a class="photo-card" href="IMG_20270101_123256.jpg" target="_blank">
+        <img src="IMG_20270101_123256.jpg" alt="Father photograph one">
+        <div class="photo-caption">A Special Moment</div>
+      </a>
 
-        <h1 class="hero-title">
-          Happy Birthday<br>
-          <span>DON.</span>
-        </h1>
+      <a class="photo-card" href="IMG_20270101_123435.jpg" target="_blank">
+        <img src="IMG_20270101_123435.jpg" alt="Father photograph two">
+        <div class="photo-caption">Unforgettable</div>
+      </a>
 
-        <p class="hero-subtitle">
-          To the man whose strength inspires my journey.
-        </p>
+      <a class="photo-card" href="IMG_20270101_123729.jpg" target="_blank">
+        <img src="IMG_20270101_123729.jpg" alt="Father photograph three">
+        <div class="photo-caption">A Beautiful Memory</div>
+      </a>
 
-        <p class="hero-description">
-          Papa, behind every dream I carry, there are your
-          sacrifices, your hard work, and your endless efforts.
-          This little website is dedicated to the man I will
-          always respect, admire, and be grateful for.
-        </p>
+      <a class="photo-card" href="IMG_20270101_123630.jpg" target="_blank">
+        <img src="IMG_20270101_123630.jpg" alt="Father photograph four">
+        <div class="photo-caption">Always Special</div>
+      </a>
 
-        <div class="hero-buttons">
+      <a class="photo-card" href="IMG_20270101-WA0019.jpg" target="_blank">
+        <img src="IMG_20270101-WA0019.jpg" alt="Father photograph five">
+        <div class="photo-caption">My Inspiration</div>
+      </a>
 
-          <a href="chapters.html" class="hero-button primary">
-            EXPLORE YOUR STORY
-          </a>
+      <a class="photo-card" href="IMG-20270101-WA0027.jpg" target="_blank">
+        <img src="IMG-20270101-WA0027.jpg" alt="Father photograph six">
+        <div class="photo-caption">Forever Respect</div>
+      </a>
 
-          <a href="surprise.html" class="hero-button">
-            A SPECIAL SURPRISE
-          </a>
-
-        </div>
-
-      </div>
-
-      <div class="hero-bottom">
-        MADE WITH LOVE • FOR DON
-      </div>
+      <a class="photo-card" href="IMG-20270101-WA0033.jpg" target="_blank">
+        <img src="IMG-20270101-WA0033.jpg" alt="Father photograph seven">
+        <div class="photo-caption">Another Special Moment</div>
+      </a>
 
     </section>
 
-  </main>
+    <div class="gallery-note reveal">
+      No photograph can capture everything you have done
+      for me, Papa. But every picture reminds me of how
+      lucky I am to have you in my life.
+      <br>
+      <span>— Your Son ❤️</span>
+    </div>
 
-  <footer class="home-footer">
-    YOUR STRUGGLES • MY INSPIRATION • OUR STORY
-  </footer>
+    <footer class="gallery-footer">
+      EVERY PICTURE TELLS A STORY • DON
+    </footer>
+
+  </main>
 
 </body>
 </html>
